@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sport Support INC. — Easy & Safe Joint Protection</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans for premium modern look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#000000', // Pitch black background
+                            abyss: '#020504', // Rich background depth
+                            emerald: '#059669',
+                            mint: '#64fced', // Electric neon cyan-green
+                            teal: '#0ea5e9', 
+                            lightTeal: '#2dd4bf',
+                            bright: '#a8fff7', // Ice glow highlight
+                            glass: 'rgba(5, 12, 10, 0.8)',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Ambient smoky glowing backgrounds matching the original design */
+        @keyframes fluid-flow-1 {
+            0% { transform: translate(0px, 0px) scale(1) rotate(0deg); }
+            33% { transform: translate(30px, -30px) scale(1.05) rotate(120deg); }
+            66% { transform: translate(-20px, 20px) scale(0.95) rotate(240deg); }
+            100% { transform: translate(0px, 0px) scale(1) rotate(360deg); }
+        }
+        @keyframes fluid-flow-2 {
+            0% { transform: translate(0px, 0px) scale(1) rotate(360deg); }
+            50% { transform: translate(-40px, 40px) scale(1.1) rotate(180deg); }
+            100% { transform: translate(0px, 0px) scale(1) rotate(0deg); }
+        }
+
+        .bg-fluid-1 {
+            animation: fluid-flow-1 22s infinite alternate ease-in-out;
+            filter: blur(140px);
+        }
+        .bg-fluid-2 {
+            animation: fluid-flow-2 28s infinite alternate ease-in-out;
+            filter: blur(120px);
+        }
+
+        .bg-fluid-1, .bg-fluid-2 {
+            will-change: transform;
+        }
+
+        /* Glassmorphism card details with brighter glow borders */
+        .glass-card {
+            background: rgba(3, 10, 8, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(100, 252, 237, 0.15);
+            box-shadow: 0 15px 45px 0 rgba(0, 0, 0, 0.95);
+        }
+
+        .glass-nav {
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(24px);
+            border-bottom: 1px solid rgba(100, 252, 237, 0.08);
+        }
+    </style>
+</head>
+<body class="bg-[#000000] text-slate-100 font-sans selection:bg-brand-mint selection:text-black overflow-x-hidden min-h-screen relative">
+
+    <!-- ATMOSPHERIC BACKGROUND SYSTEM -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-tr from-black via-[#000a08] to-black opacity-95"></div>
+        <div class="absolute top-[5%] left-[-10%] w-[55vw] h-[55vw] rounded-full bg-gradient-to-br from-emerald-950/20 via-[#64fced]/5 to-transparent bg-fluid-1"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[60vw] h-[60vw] rounded-full bg-gradient-to-tr from-[#64fced]/10 via-emerald-950/15 to-transparent bg-fluid-2"></div>
+        <div class="absolute top-[25%] right-[15%] w-72 h-72 rounded-full bg-[#64fced]/5 blur-[120px]"></div>
+    </div>
+
+    <!-- MAIN WRAPPER -->
+    <div class="relative z-10 min-h-screen flex flex-col justify-between">
+
+        <!-- HEADER / NAVIGATION BAR -->
+        <header class="glass-nav sticky top-0 left-0 right-0 z-40">
+            <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+                <!-- Branding Logo exactly matching uploaded image -->
+                <a href="#hero" class="flex items-center space-x-3 group">
+                    <div class="relative w-6 h-6 flex items-center justify-center">
+                        <svg class="w-5 h-5 transform group-hover:scale-110 transition-transform duration-300" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M50 15 L85 33 L50 51 L15 33 Z" fill="#a8fff7" fill-opacity="0.9" stroke="#0e7490" stroke-width="2"/>
+                            <path d="M15 33 L50 51 L50 85 L15 67 Z" fill="#047857" fill-opacity="0.9" stroke="#0e7490" stroke-width="2"/>
+                            <path d="M50 51 L85 33 L85 67 L50 85 Z" fill="#0f766e" fill-opacity="0.95" stroke="#0e7490" stroke-width="2"/>
+                            <path d="M50 51 L50 85" stroke="#047857" stroke-width="1.5"/>
+                        </svg>
+                    </div>
+                    <span class="text-slate-200 font-light tracking-wide text-xs sm:text-sm">Sport Support <span class="font-normal text-brand-mint">INC.</span></span>
+                </a>
+
+                <!-- Desktop Nav Links -->
+                <nav class="hidden md:flex items-center space-x-8 text-[11px] font-bold text-slate-400 uppercase tracking-widest">
+                    <a href="#hero" class="hover:text-brand-mint transition-colors">Home</a>
+                    <a href="#products" class="hover:text-brand-mint transition-colors">Our Support Gear</a>
+                    <a href="#sizing-guide" class="hover:text-brand-mint transition-colors">Sizing Helper</a>
+                    <a href="#about-me" class="hover:text-brand-mint transition-colors">About Aaron</a>
+                </nav>
+
+                <!-- Action Deck (Cart + Buy Action) -->
+                <div class="flex items-center space-x-4">
+                    <!-- Dynamic Cart Trigger -->
+                    <button onclick="toggleCart(true)" class="relative p-2 text-slate-300 hover:text-[#64fced] transition-all focus:outline-none">
+                        <i data-lucide="shopping-basket" class="w-5 h-5"></i>
+                        <span id="cart-badge" class="absolute -top-0.5 -right-0.5 bg-[#64fced] text-black font-bold text-[9px] w-4 h-4 rounded-full flex items-center justify-center hidden">0</span>
+                    </button>
+                    
+                    <a href="#products" class="text-[10px] bg-gradient-to-r from-brand-emerald via-brand-mint to-brand-bright hover:brightness-110 text-black font-bold px-4 py-2 rounded-full transition-all duration-300 uppercase tracking-widest">
+                        Shop Catalog
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <main class="flex-grow">
+
+            <!-- SECTION 1: HERO VIEW -->
+            <section id="hero" class="min-h-[80vh] flex flex-col justify-center items-center relative px-6 py-16 text-center">
+                <div class="max-w-4xl mx-auto flex flex-col justify-center items-center">
+                    <!-- High light dots from image -->
+                    <div class="flex items-center justify-center space-x-3 mb-6">
+                        <span class="w-2 h-2 rounded-full bg-[#10b981] shadow-[0_0_8px_#10b981]"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#64fced] shadow-[0_0_12px_#64fced] animate-pulse"></span>
+                        <span class="w-2 h-2 rounded-full bg-[#10b981] shadow-[0_0_8px_#10b981]"></span>
+                    </div>
+
+                    <h1 class="text-5xl sm:text-6xl md:text-7xl font-light tracking-tight text-white mb-4 select-none leading-none">
+                        Sport Support
+                    </h1>
+
+                    <p class="text-base sm:text-lg md:text-xl font-light tracking-wide text-slate-300 mb-10 max-w-xl">
+                        Helping Champions Perform — Made by Aaron Wiles
+                    </p>
+
+                    <a href="#products" class="group inline-flex items-center justify-center space-x-2.5 px-6 py-3 border border-[#64fced]/40 rounded-full bg-[#64fced]/5 hover:bg-[#64fced] hover:text-black hover:border-brand-bright hover:shadow-lg hover:shadow-[#64fced]/20 active:scale-95 transition-all duration-300 text-xs font-semibold tracking-widest text-[#64fced]">
+                        <span>EXPLORE ACTIVE GEAR</span>
+                        <i data-lucide="chevron-right" class="w-4 h-4 transform group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+            </section>
+
+
+            <!-- SECTION 2: SHOPPER PROMISE -->
+            <section class="py-12 px-6 relative border-t border-emerald-950/20">
+                <div class="max-w-5xl mx-auto">
+                    <div class="glass-card rounded-2xl p-6 sm:p-8 relative overflow-hidden">
+                        <div class="absolute right-0 bottom-0 top-0 w-1/4 bg-gradient-to-l from-[#64fced]/5 via-transparent to-transparent pointer-events-none"></div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                            <div class="md:col-span-8 space-y-3">
+                                <span class="px-2.5 py-0.5 rounded-full text-[9px] font-bold bg-[#64fced]/10 border border-[#64fced]/20 text-brand-mint uppercase tracking-wider">
+                                    Our Promise To You
+                                </span>
+                                <h2 class="text-xl sm:text-2xl font-light text-white tracking-tight">
+                                    Comfortable Protection <span class="font-semibold text-brand-mint">For All Ages</span>
+                                </h2>
+                                <p class="text-slate-300 leading-relaxed text-xs sm:text-sm">
+                                    Soft, comfortable sleeves and protectors for your joints. Made to keep kids, parents, and seniors moving safe and strong! Every item we design is built with soft, cozy fabrics that protect sensitive skin. We use gentle, stretchy bands so players of all ages can stay safe during gym class, family walks, and sports events.
+                                </p>
+                            </div>
+
+                            <div class="md:col-span-4 flex items-center justify-center p-4 border border-[#64fced]/15 rounded-xl bg-black/50 relative overflow-hidden">
+                                <div class="relative w-full flex flex-row items-center space-x-3 text-left">
+                                    <div class="w-10 h-10 rounded-full bg-[#020807] border border-brand-mint flex items-center justify-center text-brand-mint shadow-[0_0_10px_rgba(100,252,237,0.2)] flex-shrink-0">
+                                        <i data-lucide="shield-check" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-xs font-semibold text-white">Guaranteed Fit</div>
+                                        <div class="text-[10px] text-slate-400 mt-0.5">Need a different size? We offer easy, free sizing exchanges.</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- SECTION 3: THE HIGH-TECH PRODUCT CATALOG -->
+            <section id="products" class="py-16 px-6 relative bg-gradient-to-b from-transparent via-[#010303] to-transparent border-t border-emerald-950/20">
+                <div class="max-w-6xl mx-auto">
+                    
+                    <div class="text-center mb-12">
+                        <span class="px-3 py-1 rounded-full text-[10px] font-semibold bg-[#64fced]/10 border border-[#64fced]/20 text-brand-mint uppercase tracking-widest">
+                            Our Active Catalog
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl md:text-4xl font-light text-white mt-4 tracking-tight">
+                            Choose Your <span class="font-semibold text-brand-mint">Sports Protectors</span>
+                        </h2>
+                        <p class="text-slate-400 mt-2 max-w-md mx-auto text-xs sm:text-sm">
+                            Click "Add to Cart" to collect items, or choose a size to find your perfect fit.
+                        </p>
+                    </div>
+
+                    <!-- Products Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        
+                        <!-- Knee Sleeve -->
+                        <div class="glass-card rounded-2xl p-6 hover:border-[#64fced]/40 group transition-all duration-300 flex flex-col justify-between">
+                            <div>
+                                <div class="w-10 h-10 rounded-xl bg-[#64fced]/10 border border-[#64fced]/20 flex items-center justify-center text-brand-mint mb-4">
+                                    <i data-lucide="heart" class="w-5 h-5"></i>
+                                </div>
+                                <h3 class="text-lg font-semibold text-slate-100 mb-1">Aero-Comfort Knee Sleeve</h3>
+                                <div class="text-brand-bright text-xs font-medium mb-3">Level 1 support — Soft & Warm</div>
+                                <p class="text-slate-400 text-xs leading-relaxed mb-4">
+                                    Lightweight, soft elastic knit. Great for walking, light jogs, and keeping joints cozy during park games.
+                                </p>
+                            </div>
+                            <div class="flex flex-col gap-2.5 mt-3 pt-3 border-t border-slate-900">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-base font-bold text-white">$14.99</span>
+                                    <span class="text-[10px] text-slate-500 font-semibold uppercase tracking-wider">Free sizing swap</span>
+                                </div>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button onclick="addToCart('Aero-Comfort Knee Sleeve', 14.99, 'knee')" class="text-[10px] font-bold text-black bg-[#64fced] hover:bg-brand-bright py-2.5 rounded-lg transition-colors flex items-center justify-center space-x-1">
+                                        <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                                        <span>Add to Cart</span>
+                                    </button>
+                                    <button onclick="scrollToSizingHelper('knee')" class="text-[10px] font-semibold text-slate-300 hover:text-white bg-slate-900 hover:bg-slate-800 border border-slate-800 py-2.5 rounded-lg transition-colors">
+                                        Choose Size
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Knee Brace -->
+                        <div class="glass-card rounded-2xl p-6 hover:border-[#64fced]/40 group transition-all duration-300 flex flex-col justify-between">
+                            <div>
+                                <div class="w-10 h-10 rounded-xl bg-[#64fced]/10 border border-[#64fced]/20 flex items-center justify-center text-brand-mint mb-4">
+                                    <i data-lucide="sparkles" class="w-5 h-5"></i>
+                                </div>
+                                <h3 class="text-lg font-semibold text-slate-100 mb-1">Aero-Stabilize Knee Brace</h3>
+                                <div class="text-brand-bright text-xs font-medium mb-3">Level 2 support — Side Springs</div>
+                                <p class="text-slate-400 text-xs leading-relaxed mb-4">
+                                    Equipped with flexible side springs and soft gel padding around the kneecap. Perfect for tennis, soccer, and running.
+                                </p>
+                            </div>
+                            <div class="flex flex-col gap-2.5 mt-3 pt-3 border-t border-slate-900">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-base font-bold text-white">$19.99</span>
+                                    <span class="text-[10px] text-slate-500 font-semibold uppercase tracking-wider">Free sizing swap</span>
+                                </div>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button onclick="addToCart('Aero-Stabilize Knee Brace', 19.99, 'knee')" class="text-[10px] font-bold text-black bg-[#64fced] hover:bg-brand-bright py-2.5 rounded-lg transition-colors flex items-center justify-center space-x-1">
+                                        <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                                        <span>Add to Cart</span>
+                                    </button>
+                                    <button onclick="scrollToSizingHelper('knee')" class="text-[10px] font-semibold text-slate-300 hover:text-white bg-slate-900 hover:bg-slate-800 border border-slate-800 py-2.5 rounded-lg transition-colors">
+                                        Choose Size
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Ankle Support -->
+                        <div class="glass-card rounded-2xl p-6 hover:border-[#64fced]/40 group transition-all duration-300 flex flex-col justify-between">
+                            <div>
+                                <div class="w-10 h-10 rounded-xl bg-[#64fced]/10 border border-[#64fced]/20 flex items-center justify-center text-brand-mint mb-4">
+                                    <i data-lucide="activity" class="w-5 h-5"></i>
+                                </div>
+                                <h3 class="text-lg font-semibold text-slate-100 mb-1">Velo-Fit Ankle Support</h3>
+                                <div class="text-brand-bright text-xs font-medium mb-3">Level 2 support — Figure-8 Wrap</div>
+                                <p class="text-slate-400 text-xs leading-relaxed mb-4">
+                                    Soft ankle sock with stretchy wraps that protect weak or twisted ankles from sliding and rolling.
+                                </p>
+                            </div>
+                            <div class="flex flex-col gap-2.5 mt-3 pt-3 border-t border-slate-900">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-base font-bold text-white">$29.99</span>
+                                    <span class="text-[10px] text-slate-500 font-semibold uppercase tracking-wider">Free sizing swap</span>
+                                </div>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button onclick="addToCart('Velo-Fit Ankle Support', 29.99, 'ankle')" class="text-[10px] font-bold text-black bg-[#64fced] hover:bg-brand-bright py-2.5 rounded-lg transition-colors flex items-center justify-center space-x-1">
+                                        <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                                        <span>Add to Cart</span>
+                                    </button>
+                                    <button onclick="scrollToSizingHelper('ankle')" class="text-[10px] font-semibold text-slate-300 hover:text-white bg-slate-900 hover:bg-slate-800 border border-slate-800 py-2.5 rounded-lg transition-colors">
+                                        Choose Size
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Arm Sleeve -->
+                        <div class="glass-card rounded-2xl p-6 hover:border-[#64fced]/40 group transition-all duration-300 flex flex-col justify-between">
+                            <div>
+                                <div class="w-10 h-10 rounded-xl bg-[#64fced]/10 border border-[#64fced]/20 flex items-center justify-center text-brand-mint mb-4">
+                                    <i data-lucide="award" class="w-5 h-5"></i>
+                                </div>
+                                <h3 class="text-lg font-semibold text-slate-100 mb-1">Flex-Guard Arm Sleeve</h3>
+                                <div class="text-brand-bright text-xs font-medium mb-3">Level 1 support — Elbow Comfort</div>
+                                <p class="text-slate-400 text-xs leading-relaxed mb-4">
+                                    Slide-on arm sleeve that keeps your elbow cozy. Great for basketball, volleyball, gymnastics, and climbing.
+                                </p>
+                            </div>
+                            <div class="flex flex-col gap-2.5 mt-3 pt-3 border-t border-slate-900">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-base font-bold text-white">$19.99</span>
+                                    <span class="text-[10px] text-slate-500 font-semibold uppercase tracking-wider">Free sizing swap</span>
+                                </div>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button onclick="addToCart('Flex-Guard Arm Sleeve', 19.99, 'arm')" class="text-[10px] font-bold text-black bg-[#64fced] hover:bg-brand-bright py-2.5 rounded-lg transition-colors flex items-center justify-center space-x-1">
+                                        <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                                        <span>Add to Cart</span>
+                                    </button>
+                                    <button onclick="scrollToSizingHelper('arm')" class="text-[10px] font-semibold text-slate-300 hover:text-white bg-slate-900 hover:bg-slate-800 border border-slate-800 py-2.5 rounded-lg transition-colors">
+                                        Choose Size
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Neck Guard -->
+                        <div class="glass-card rounded-2xl p-6 hover:border-[#64fced]/40 group transition-all duration-300 flex flex-col justify-between">
+                            <div>
+                                <div class="w-10 h-10 rounded-xl bg-[#64fced]/10 border border-[#64fced]/20 flex items-center justify-center text-brand-mint mb-4">
+                                    <i data-lucide="shield" class="w-5 h-5"></i>
+                                </div>
+                                <h3 class="text-lg font-semibold text-slate-100 mb-1">Pro-Align Neck Guard</h3>
+                                <div class="text-brand-bright text-xs font-medium mb-3">Level 3 support — Secure Alignment</div>
+                                <p class="text-slate-400 text-xs leading-relaxed mb-4">
+                                    Cushioned lightweight collar to help keep your neck safe. Recommended for cycling, skating, and hockey.
+                                </p>
+                            </div>
+                            <div class="flex flex-col gap-2.5 mt-3 pt-3 border-t border-slate-900">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-base font-bold text-white">$24.99</span>
+                                    <span class="text-[10px] text-slate-500 font-semibold uppercase tracking-wider">Free sizing swap</span>
+                                </div>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button onclick="addToCart('Pro-Align Neck Guard', 24.99, 'neck')" class="text-[10px] font-bold text-black bg-[#64fced] hover:bg-brand-bright py-2.5 rounded-lg transition-colors flex items-center justify-center space-x-1">
+                                        <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                                        <span>Add to Cart</span>
+                                    </button>
+                                    <button onclick="scrollToSizingHelper('neck')" class="text-[10px] font-semibold text-slate-300 hover:text-white bg-slate-900 hover:bg-slate-800 border border-slate-800 py-2.5 rounded-lg transition-colors">
+                                        Choose Size
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Wrist Wrap -->
+                        <div class="glass-card rounded-2xl p-6 hover:border-[#64fced]/40 group transition-all duration-300 flex flex-col justify-between">
+                            <div>
+                                <div class="w-10 h-10 rounded-xl bg-[#64fced]/10 border border-[#64fced]/20 flex items-center justify-center text-brand-mint mb-4">
+                                    <i data-lucide="anchor" class="w-5 h-5"></i>
+                                </div>
+                                <h3 class="text-lg font-semibold text-slate-100 mb-1">Power-Wrap Wrist Support</h3>
+                                <div class="text-brand-bright text-xs font-medium mb-3">Level 1 support — Thumb Loop Wrap</div>
+                                <p class="text-slate-400 text-xs leading-relaxed mb-4">
+                                    Elastic wrist band with a cozy thumb-loop. Ideal for gymnastic push-ups, active rackets, and workouts.
+                                </p>
+                            </div>
+                            <div class="flex flex-col gap-2.5 mt-3 pt-3 border-t border-slate-900">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-base font-bold text-white">$14.99</span>
+                                    <span class="text-[10px] text-slate-500 font-semibold uppercase tracking-wider">Free sizing swap</span>
+                                </div>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button onclick="addToCart('Power-Wrap Wrist Support', 14.99, 'wrist')" class="text-[10px] font-bold text-black bg-[#64fced] hover:bg-brand-bright py-2.5 rounded-lg transition-colors flex items-center justify-center space-x-1">
+                                        <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                                        <span>Add to Cart</span>
+                                    </button>
+                                    <button onclick="scrollToSizingHelper('wrist')" class="text-[10px] font-semibold text-slate-300 hover:text-white bg-slate-900 hover:bg-slate-800 border border-slate-800 py-2.5 rounded-lg transition-colors">
+                                        Choose Size
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- SECTION 4: SMART SIZING & FITTING HELPER -->
+            <section id="sizing-guide" class="py-16 px-6 relative border-t border-emerald-950/20">
+                <div class="max-w-4xl mx-auto">
+                    
+                    <div class="text-center mb-10">
+                        <span class="px-3 py-1 rounded-full text-[10px] font-semibold bg-[#64fced]/10 border border-[#64fced]/20 text-brand-mint uppercase tracking-widest">
+                            Measurement Guide
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-light text-white mt-3 tracking-tight">
+                            Find Your Perfect <span class="font-semibold text-brand-mint">Comfort Fit</span>
+                        </h2>
+                        <p class="text-slate-400 mt-2 max-w-md mx-auto text-xs sm:text-sm">
+                            Pick a joint and type in your size measurements below to instantly find your size!
+                        </p>
+                    </div>
+
+                    <!-- Fitting calculator deck -->
+                    <div class="glass-card rounded-2xl p-6 sm:p-8 grid grid-cols-1 md:grid-cols-12 gap-8 items-center border border-[#64fced]/35">
+                        
+                        <!-- Selector panel on Left -->
+                        <div class="md:col-span-7 space-y-4">
+                            <div>
+                                <label class="block text-[11px] font-semibold uppercase text-slate-400 mb-1.5">Where do you need support?</label>
+                                <select id="joint-type" onchange="toggleJointInputs()" class="w-full bg-[#020807] border border-[#64fced]/20 rounded-xl px-4 py-2.5 text-slate-100 focus:outline-none focus:border-[#64fced] text-xs">
+                                    <option value="knee" selected>My Knee</option>
+                                    <option value="ankle">My Ankle</option>
+                                    <option value="arm">My Arm/Elbow</option>
+                                    <option value="neck">My Neck</option>
+                                    <option value="wrist">My Wrist</option>
+                                </select>
+                            </div>
+
+                            <!-- Knee Measurement Box -->
+                            <div id="knee-input-container">
+                                <label class="block text-[11px] font-semibold uppercase text-slate-400 mb-1.5">Knee size (Measure 4 inches above kneecap)</label>
+                                <div class="flex items-center space-x-3">
+                                    <input type="number" id="knee-measure" value="15.5" step="0.1" min="11" max="24" class="w-full bg-[#020807] border border-[#64fced]/20 rounded-xl px-4 py-2.5 text-slate-100 focus:outline-none focus:border-[#64fced] text-xs" oninput="calculateSize()">
+                                    <span class="text-slate-400 text-xs font-semibold">inches</span>
+                                </div>
+                            </div>
+
+                            <!-- Ankle Measurement Box -->
+                            <div id="ankle-input-container" class="hidden">
+                                <label class="block text-[11px] font-semibold uppercase text-slate-400 mb-1.5">Ankle size (Measure around ankle bones)</label>
+                                <div class="flex items-center space-x-3">
+                                    <input type="number" id="ankle-measure" value="9.5" step="0.1" min="7" max="15" class="w-full bg-[#020807] border border-[#64fced]/20 rounded-xl px-4 py-2.5 text-slate-100 focus:outline-none focus:border-[#64fced] text-xs" oninput="calculateSize()">
+                                    <span class="text-slate-400 text-xs font-semibold">inches</span>
+                                </div>
+                            </div>
+
+                            <!-- Arm Measurement Box -->
+                            <div id="arm-input-container" class="hidden">
+                                <label class="block text-[11px] font-semibold uppercase text-slate-400 mb-1.5">Arm size (Measure around elbow joint)</label>
+                                <div class="flex items-center space-x-3">
+                                    <input type="number" id="arm-measure" value="10.5" step="0.1" min="6" max="18" class="w-full bg-[#020807] border border-[#64fced]/20 rounded-xl px-4 py-2.5 text-slate-100 focus:outline-none focus:border-[#64fced] text-xs" oninput="calculateSize()">
+                                    <span class="text-slate-400 text-xs font-semibold">inches</span>
+                                </div>
+                            </div>
+
+                            <!-- Neck Measurement Box -->
+                            <div id="neck-input-container" class="hidden">
+                                <label class="block text-[11px] font-semibold uppercase text-slate-400 mb-1.5">Neck size (Measure around neck circumference)</label>
+                                <div class="flex items-center space-x-3">
+                                    <input type="number" id="neck-measure" value="13.5" step="0.1" min="10" max="22" class="w-full bg-[#020807] border border-[#64fced]/20 rounded-xl px-4 py-2.5 text-slate-100 focus:outline-none focus:border-[#64fced] text-xs" oninput="calculateSize()">
+                                    <span class="text-slate-400 text-xs font-semibold">inches</span>
+                                </div>
+                            </div>
+
+                            <!-- Wrist Measurement Box -->
+                            <div id="wrist-input-container" class="hidden">
+                                <label class="block text-[11px] font-semibold uppercase text-slate-400 mb-1.5">Wrist size (Measure around wrist bones)</label>
+                                <div class="flex items-center space-x-3">
+                                    <input type="number" id="wrist-measure" value="6.5" step="0.1" min="4" max="10" class="w-full bg-[#020807] border border-[#64fced]/20 rounded-xl px-4 py-2.5 text-slate-100 focus:outline-none focus:border-[#64fced] text-xs" oninput="calculateSize()">
+                                    <span class="text-slate-400 text-xs font-semibold">inches</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Results output on Right (Visual Feedback) -->
+                        <div class="md:col-span-5 bg-black/60 rounded-xl p-5 border border-[#64fced]/15 flex flex-col items-center justify-center text-center space-y-3 relative overflow-hidden h-[200px]">
+                            <div id="product-visualizer" class="transition-all duration-300 transform scale-90">
+                                <!-- SVG Blueprint injected here -->
+                            </div>
+                            <div class="space-y-0.5">
+                                <div class="text-[11px] uppercase font-bold text-[#64fced]" id="sizing-result-label">MEDIUM SIZE</div>
+                                <div class="text-[10px] text-slate-400 max-w-[200px]" id="sizing-result-guideline">Great fit for standard knee sizes.</div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </section>
+
+
+            <!-- SECTION 5: "ABOUT ME" STORYTELLING SECTION (Aaron Wiles' Childhood Story from your image) -->
+            <section id="about-me" class="py-16 px-6 relative border-t border-emerald-950/20">
+                <div class="max-w-4xl mx-auto">
+                    
+                    <div class="text-center mb-10">
+                        <span class="px-3 py-1 rounded-full text-[10px] font-semibold bg-[#64fced]/10 border border-[#64fced]/20 text-brand-mint uppercase tracking-widest">
+                            The Founder's Story
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-light text-white mt-3 tracking-tight">
+                            About <span class="font-semibold text-brand-mint">Aaron Wiles</span>
+                        </h2>
+                    </div>
+
+                    <div class="glass-card rounded-2xl overflow-hidden p-6 sm:p-10 relative border border-[#64fced]/20">
+                        <div class="absolute top-0 right-0 w-36 h-36 bg-[#64fced]/5 rounded-full blur-3xl pointer-events-none"></div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                            
+                            <!-- Story Panel -->
+                            <div class="md:col-span-7 space-y-4 text-slate-300 text-xs sm:text-sm leading-relaxed">
+                                <h3 class="text-base sm:text-lg font-semibold text-brand-bright flex items-center space-x-2">
+                                    <i data-lucide="footprints" class="w-4 h-4 text-brand-mint"></i>
+                                    <span>Growing Up Loving Sports</span>
+                                </h3>
+                                
+                                <p>
+                                    As a kid, I've always loved playing sports. From basketball to tag in my backyard, I've favored running and sports over anything else.
+                                </p>
+                                <p>
+                                    As I grew up, I dealt with <strong class="text-brand-mint">painful knees</strong> and <strong class="text-brand-mint">fractured arms</strong>. It delayed my ability to play by a huge amount.
+                                </p>
+                                <p>
+                                    My desire to start this business has never been more wanted, as I've noticed other players' struggle with injuries. All I've wanted is for people to get better at what they love, so why not make something that'll prevent injuries stopping what they love?
+                                </p>
+                                
+                                <div class="pt-2 border-t border-[#64fced]/10 text-brand-bright flex items-center space-x-2 text-xs font-semibold">
+                                    <i data-lucide="sparkles" class="w-4 h-4 text-brand-mint"></i>
+                                    <span>Designed with the heart of a young athlete, to guard players of every generation.</span>
+                                </div>
+                            </div>
+
+                            <!-- Graphic Panel -->
+                            <div class="md:col-span-5 bg-black/60 rounded-xl p-5 border border-[#64fced]/15 flex flex-col items-center justify-center text-center space-y-4 h-[240px] relative overflow-hidden">
+                                <div class="absolute inset-0 bg-gradient-to-tr from-brand-emerald/10 to-transparent opacity-50"></div>
+                                <div class="w-12 h-12 rounded-full bg-[#020807] border border-brand-mint flex items-center justify-center text-brand-mint shadow-[0_0_12px_rgba(100,252,237,0.2)] animate-pulse">
+                                    <i data-lucide="trophy" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs font-bold text-white uppercase tracking-wider">Aaron's Sports Journal</div>
+                                    <p class="text-[10px] text-slate-400 mt-1 max-w-[200px]">
+                                        "Let's play safe and stay in the game we love."
+                                    </p>
+                                </div>
+                                <span class="text-[9px] text-[#64fced]/60 font-semibold uppercase tracking-wider">Est. 2026 Sport Support INC.</span>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- SECTION 6: INTEGRATED AI HELP DESK -->
+            <section id="advisor" class="py-16 px-6 relative border-t border-[#64fced]/10 bg-gradient-to-b from-transparent to-[#010403]">
+                <div class="max-w-4xl mx-auto">
+                    
+                    <div class="text-center mb-8">
+                        <span class="px-3 py-1 rounded-full text-[10px] font-semibold bg-[#64fced]/10 border border-[#64fced]/20 text-brand-mint uppercase tracking-widest">
+                            Helpful AI Assistant
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-light text-white mt-3 tracking-tight">
+                            Ask Our <span class="font-semibold text-brand-mint">Friendly AI Helper</span>
+                        </h2>
+                        <p class="text-slate-400 mt-2 max-w-md mx-auto text-xs sm:text-sm">
+                            Need help picking a knee brace or finding your size? Ask below for quick answers!
+                        </p>
+                    </div>
+
+                    <!-- Chat box interface -->
+                    <div class="glass-card rounded-2xl overflow-hidden flex flex-col h-[450px] shadow-2xl relative border border-[#64fced]/15">
+                        
+                        <!-- Chat header -->
+                        <div class="bg-emerald-950/10 px-6 py-3.5 border-b border-[#64fced]/10 flex items-center justify-between">
+                            <div class="flex items-center space-x-2.5">
+                                <div class="relative w-8 h-8 rounded-full bg-black flex items-center justify-center border border-[#64fced]/20">
+                                    <i data-lucide="sparkles" class="w-4 h-4 text-brand-mint"></i>
+                                    <span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-[#64fced] border-2 border-[#000000] animate-pulse"></span>
+                                </div>
+                                <div>
+                                    <h4 class="text-xs font-semibold text-white">Sport Support Assistant</h4>
+                                    <span class="text-[10px] text-slate-400">Online & ready to guide you</span>
+                                </div>
+                            </div>
+                            <button onclick="clearChat()" class="text-[10px] text-slate-400 hover:text-brand-mint transition-colors flex items-center space-x-1 bg-[#020807] px-2.5 py-1.5 rounded-lg border border-[#64fced]/20">
+                                <i data-lucide="rotate-ccw" class="w-3 h-3"></i>
+                                <span>Reset Chat</span>
+                            </button>
+                        </div>
+
+                        <!-- Chat Messages Container -->
+                        <div id="chat-messages" class="flex-grow overflow-y-auto p-5 space-y-3.5 text-xs sm:text-sm scroll-smooth">
+                            <div class="flex space-x-2.5 items-start">
+                                <div class="w-7 h-7 rounded-full bg-[#020807] flex items-center justify-center border border-[#64fced]/20 text-brand-mint flex-shrink-0 text-[10px] font-semibold">
+                                    SS
+                                </div>
+                                <div class="bg-[#020807] border border-[#64fced]/15 p-3.5 rounded-2xl rounded-tl-none max-w-[85%] text-slate-200 text-xs">
+                                    <p class="leading-relaxed">Hi there! I am your <strong>Sport Support Helper</strong>. I am here to help you find the perfect size or pick the best protective gear for your sports and games. What can I help you choose today?</p>
+                                    <div class="mt-3 flex flex-wrap gap-1.5">
+                                        <button onclick="quickPrompt('What is the difference between a sleeve and a brace?')" class="bg-[#64fced]/5 hover:bg-[#64fced]/15 border border-[#64fced]/20 text-[#64fced] px-2.5 py-1 rounded-full text-[10px] transition-colors">"Sleeve vs Brace?"</button>
+                                        <button onclick="quickPrompt('How do I measure my leg to find my knee sleeve size?')" class="bg-[#64fced]/5 hover:bg-[#64fced]/15 border border-[#64fced]/20 text-[#64fced] px-2.5 py-1 rounded-full text-[10px] transition-colors">"How do I measure?"</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- AI Chat Input Console -->
+                        <div class="bg-black px-4 py-3 border-t border-[#64fced]/10 flex items-center space-x-2.5">
+                            <input type="text" id="chat-input" placeholder="Ask a simple question..." onkeydown="handleChatKey(event)" class="flex-grow bg-[#020807] text-slate-100 text-xs border border-[#64fced]/20 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#64fced] transition-colors">
+                            <button onclick="sendChatMessage()" class="p-2.5 bg-[#64fced] hover:bg-brand-bright text-black font-semibold rounded-xl transition-all duration-300 shadow-md shadow-[#64fced]/20 active:scale-95 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="send" class="w-3.5 h-3.5 fill-current"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- FLOATING SLIDE-OUT CART SIDEBAR -->
+        <div id="cart-sidebar" class="fixed top-0 right-0 h-full w-80 sm:w-96 bg-[#010807] border-l border-[#64fced]/20 z-50 transform translate-x-full transition-transform duration-300 shadow-2xl flex flex-col justify-between hidden">
+            
+            <!-- Cart Header -->
+            <div class="p-4 border-b border-[#64fced]/10 flex items-center justify-between bg-black/40">
+                <div class="flex items-center space-x-2">
+                    <i data-lucide="shopping-basket" class="text-[#64fced] w-5 h-5"></i>
+                    <h3 class="text-xs font-semibold text-white uppercase tracking-wider">Your Shopping Cart</h3>
+                </div>
+                <button onclick="toggleCart(false)" class="text-slate-400 hover:text-white focus:outline-none">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Cart Items List -->
+            <div id="cart-items-container" class="flex-grow p-4 overflow-y-auto space-y-3 text-xs">
+                <!-- Items list renders here -->
+                <p class="text-slate-500 text-center py-10">Your cart is empty. Pick some awesome gear!</p>
+            </div>
+
+            <!-- Cart Footer Area -->
+            <div class="p-4 border-t border-[#64fced]/10 bg-black/40 space-y-3">
+                <div class="flex items-center justify-between text-xs">
+                    <span class="text-slate-400">Total Price:</span>
+                    <span id="cart-total-price" class="text-sm font-bold text-white">$0.00</span>
+                </div>
+                <button onclick="openCheckoutModal()" class="w-full py-2.5 font-bold text-black bg-[#64fced] hover:bg-brand-bright rounded-lg transition-all text-xs uppercase tracking-widest text-center">
+                    Check Out & Pay
+                </button>
+            </div>
+        </div>
+
+        <!-- MOCK CHECKOUT MODAL -->
+        <div id="checkout-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center z-50 px-4">
+            <div class="glass-card rounded-2xl p-6 max-w-md w-full space-y-4 border border-[#64fced]/40 shadow-2xl">
+                <div class="flex items-center justify-between border-b border-slate-900 pb-3">
+                    <h3 class="text-sm font-semibold text-white uppercase tracking-wider">Complete Your Order</h3>
+                    <button onclick="closeCheckoutModal()" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+                </div>
+
+                <div class="space-y-3">
+                    <div>
+                        <label class="block text-[10px] font-semibold uppercase text-slate-400 mb-1">Your Full Name</label>
+                        <input type="text" id="cust-name" placeholder="John Doe" class="w-full bg-[#020807] border border-[#64fced]/20 rounded-lg px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-[#64fced]">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-semibold uppercase text-slate-400 mb-1">Shipping Address</label>
+                        <input type="text" id="cust-address" placeholder="123 Sport Street, NY" class="w-full bg-[#020807] border border-[#64fced]/20 rounded-lg px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-[#64fced]">
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-[10px] font-semibold uppercase text-slate-400 mb-1">Card Number (Mock)</label>
+                            <input type="text" placeholder="1234 5678..." class="w-full bg-[#020807] border border-[#64fced]/20 rounded-lg px-3 py-2 text-xs text-slate-100 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-semibold uppercase text-slate-400 mb-1">CVV / Code</label>
+                            <input type="password" placeholder="***" class="w-full bg-[#020807] border border-[#64fced]/20 rounded-lg px-3 py-2 text-xs text-slate-100 focus:outline-none">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-3 border-t border-slate-900 flex items-center justify-between text-xs">
+                    <span class="text-slate-400">Total Price:</span>
+                    <span id="checkout-total-price" class="text-sm font-bold text-white">$0.00</span>
+                </div>
+
+                <button onclick="handlePlaceOrder()" class="w-full py-2.5 bg-gradient-to-r from-brand-emerald via-brand-mint to-brand-bright hover:brightness-110 text-black font-bold rounded-lg text-xs uppercase tracking-widest transition-all">
+                    Submit Payment
+                </button>
+            </div>
+        </div>
+
+        <!-- MOCK SUCCESS MODAL -->
+        <div id="success-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center z-50 px-4">
+            <div class="glass-card rounded-2xl p-6 max-w-sm w-full text-center space-y-4 border border-[#64fced]/40 shadow-2xl">
+                <div class="w-12 h-12 rounded-full bg-[#64fced]/10 border-2 border-brand-mint text-brand-mint flex items-center justify-center mx-auto shadow-[0_0_15px_rgba(100,252,237,0.3)]">
+                    <i data-lucide="check" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h3 class="text-base font-semibold text-white">Order Received!</h3>
+                    <p class="text-xs text-slate-400 mt-1">Thank you for shopping with us. Your custom protective gear is being packaged for quick delivery!</p>
+                </div>
+                <button onclick="closeSuccessModal()" class="w-full py-2 bg-[#64fced] hover:bg-brand-bright text-black font-bold rounded-lg text-xs transition-colors">
+                    Awesome, Thank You!
+                </button>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <footer class="bg-[#000000] py-10 px-6 border-t border-[#64fced]/10">
+            <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+                <!-- Brand logo exactly matching reference image -->
+                <div class="flex items-center space-x-3">
+                    <svg class="w-5 h-5" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M50 15 L85 33 L50 51 L15 33 Z" fill="#a8fff7" fill-opacity="0.8" stroke="#115e59" stroke-width="2"/>
+                        <path d="M15 33 L50 51 L50 85 L15 67 Z" fill="#047857" fill-opacity="0.9" stroke="#115e59" stroke-width="2"/>
+                        <path d="M50 51 L85 33 L85 67 L50 85 Z" fill="#065f46" fill-opacity="0.95" stroke="#115e59" stroke-width="2"/>
+                    </svg>
+                    <span class="text-slate-300 font-light tracking-wide text-xs">Sport Support <span class="font-normal text-[#64fced]">INC.</span></span>
+                </div>
+
+                <div class="text-[10px] text-slate-600 font-light text-center md:text-right">
+                    <p>&copy; 2026 Sport Support INC. All rights reserved. Comfortable supports made to keep everyone playing safe.</p>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- CORE INTERACTION JAVASCRIPT -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // High-Quality SVG Templates for Gear Blueprints
+        const productSVGs = {
+            knee_sleeve: `
+                <svg viewBox="0 0 100 100" class="w-20 h-20 drop-shadow-[0_0_10px_rgba(100,252,237,0.3)]">
+                    <path d="M30,10 L70,10 L65,90 L35,90 Z" fill="#020e0b" stroke="#64fced" stroke-width="2.5" stroke-linejoin="round"/>
+                    <circle cx="50" cy="50" r="10" fill="#022c22" stroke="#a8fff7" stroke-width="1.5" stroke-dasharray="2,2"/>
+                </svg>
+            `,
+            knee_brace: `
+                <svg viewBox="0 0 100 100" class="w-20 h-20 drop-shadow-[0_0_15px_rgba(100,252,237,0.4)]">
+                    <path d="M30,10 L70,10 L65,90 L35,90 Z" fill="#020e0c" stroke="#10b981" stroke-width="2.5" stroke-linejoin="round"/>
+                    <path d="M30,10 L35,90" stroke="#64fced" stroke-width="2" stroke-dasharray="1,3"/>
+                    <path d="M70,10 L65,90" stroke="#64fced" stroke-width="2" stroke-dasharray="1,3"/>
+                    <circle cx="50" cy="50" r="12" fill="none" stroke="#64fced" stroke-width="3"/>
+                </svg>
+            `,
+            knee_hinged: `
+                <svg viewBox="0 0 100 100" class="w-20 h-20 drop-shadow-[0_0_20px_rgba(100,252,237,0.5)]">
+                    <path d="M30,10 L70,10 L65,90 L35,90 Z" fill="#010605" stroke="#115e59" stroke-width="1.5"/>
+                    <rect x="25" y="20" width="5" height="60" rx="1" fill="#0f766e" stroke="#64fced" stroke-width="1.5"/>
+                    <rect x="70" y="20" width="5" height="60" rx="1" fill="#0f766e" stroke="#64fced" stroke-width="1.5"/>
+                </svg>
+            `,
+            ankle_sleeve: `
+                <svg viewBox="0 0 100 100" class="w-20 h-20 drop-shadow-[0_0_10px_rgba(100,252,237,0.3)]">
+                    <path d="M50,20 L70,20 L70,60 L45,80 L30,65 L50,45 Z" fill="#020e0b" stroke="#64fced" stroke-width="2.5" stroke-linejoin="round"/>
+                </svg>
+            `,
+            ankle_brace: `
+                <svg viewBox="0 0 100 100" class="w-20 h-20 drop-shadow-[0_0_15px_rgba(100,252,237,0.4)]">
+                    <path d="M50,20 L70,20 L70,60 L45,80 L30,65 L50,45 Z" fill="#020e0c" stroke="#10b981" stroke-width="2.5" stroke-linejoin="round"/>
+                    <path d="M52,25 L65,60 L45,75" stroke="#64fced" stroke-width="3" fill="none" stroke-linejoin="round"/>
+                </svg>
+            `,
+            ankle_rigid: `
+                <svg viewBox="0 0 100 100" class="w-20 h-20 drop-shadow-[0_0_20px_rgba(100,252,237,0.5)]">
+                    <path d="M50,20 L70,20 L70,60 L45,80 L30,65 L50,45 Z" fill="#010605" stroke="#115e59" stroke-width="1.5"/>
+                    <path d="M46,20 L50,60" stroke="#0f766e" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M66,20 L62,55" stroke="#0f766e" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+            `,
+            arm_sleeve: `
+                <svg viewBox="0 0 100 100" class="w-20 h-20 drop-shadow-[0_0_10px_rgba(100,252,237,0.3)]">
+                    <path d="M20,35 L80,25 L75,75 L25,80 Z" fill="#020e0b" stroke="#64fced" stroke-width="2.5" stroke-linejoin="round"/>
+                </svg>
+            `,
+            neck_stabilizer: `
+                <svg viewBox="0 0 100 100" class="w-20 h-20 drop-shadow-[0_0_18px_rgba(100,252,237,0.4)]">
+                    <path d="M20,55 Q50,20 80,55 Q50,75 20,55 Z" fill="#020e0c" stroke="#10b981" stroke-width="2.5"/>
+                </svg>
+            `,
+            wrist_support: `
+                <svg viewBox="0 0 100 100" class="w-20 h-20 drop-shadow-[0_0_10px_rgba(100,252,237,0.3)]">
+                    <rect x="30" y="25" width="40" height="50" rx="3" fill="#020e0b" stroke="#115e59" stroke-width="2"/>
+                    <rect x="25" y="45" width="50" height="15" rx="1" fill="#022c22" stroke="#64fced" stroke-width="2"/>
+                </svg>
+            `
+        };
+
+        // SHOPPING CART STATE
+        let shoppingCart = [];
+
+        function toggleCart(open) {
+            const sidebar = document.getElementById('cart-sidebar');
+            if (open) {
+                sidebar.classList.remove('hidden');
+                setTimeout(() => sidebar.classList.remove('translate-x-full'), 10);
+            } else {
+                sidebar.classList.add('translate-x-full');
+                setTimeout(() => sidebar.classList.add('hidden'), 300);
+            }
+        }
+
+        function addToCart(productName, price, jointType) {
+            const existingItem = shoppingCart.find(item => item.name === productName);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                shoppingCart.push({
+                    name: productName,
+                    price: price,
+                    joint: jointType,
+                    quantity: 1
+                });
+            }
+            updateCartUI();
+            toggleCart(true); // Auto-open cart sidebar on add
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cart-items-container');
+            const totalLabel = document.getElementById('cart-total-price');
+            const checkoutTotalLabel = document.getElementById('checkout-total-price');
+            const badge = document.getElementById('cart-badge');
+
+            if (shoppingCart.length === 0) {
+                container.innerHTML = `<p class="text-slate-500 text-center py-10">Your cart is empty. Pick some awesome
